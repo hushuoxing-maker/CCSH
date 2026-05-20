@@ -3,1355 +3,739 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>彩车设计大师 V3.0 | 全系统配置·20组3×3矩阵</title>
+    <title>彩车设计大师 V3.0 | 全按钮配置·20组3×3矩阵</title>
     <style>
         :root {
             --bg: #0a0806;
             --panel-bg: #100e0a;
             --card-bg: #181410;
-            --card-hover: #1f1a14;
             --border: #2a2218;
-            --border-active: #8b6914;
+            --border-active: #c9a96e;
             --gold: #c9a96e;
             --gold-light: #e0c78a;
             --gold-dark: #8b6914;
-            --red: #c0392b;
-            --red-light: #e74c3c;
             --text: #c4bdb2;
             --text-bright: #f0ece4;
             --text-dim: #8a8278;
             --accent-3d: #4a90d9;
             --accent-flat: #e8573a;
-            --accent-line: #888;
-            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.7);
             --radius: 10px;
             --radius-sm: 6px;
-            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --transition: 0.25s ease;
+            --font-sans: 'PingFang SC', 'Microsoft YaHei', sans-serif;
             --font-mono: 'SF Mono', 'Consolas', 'Monaco', monospace;
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: var(--font-sans);
-            line-height: 1.5;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
+            background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5;
+            min-height: 100vh; -webkit-font-smoothing: antialiased;
             background-image:
-                radial-gradient(ellipse at 50% 0%, rgba(201, 169, 110, 0.05) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 15%, rgba(192, 57, 43, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 20% 80%, rgba(139, 105, 20, 0.03) 0%, transparent 50%);
+                radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 15%, rgba(192,57,43,0.04) 0%, transparent 50%);
         }
-        .app-layout {
-            display: flex;
-            min-height: 100vh;
-            max-width: 1900px;
-            margin: 0 auto;
-            position: relative;
-        }
-        /* ========== LEFT CONFIG PANEL ========== */
+        .app-layout { display: flex; min-height: 100vh; max-width: 1900px; margin: 0 auto; }
         .config-panel {
-            width: 440px;
-            min-width: 440px;
-            background: var(--panel-bg);
-            border-right: 2px solid var(--border);
-            padding: 14px 12px 20px;
-            overflow-y: auto;
-            max-height: 100vh;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            scrollbar-width: thin;
-            scrollbar-color: #3a3020 #100e0a;
+            width: 460px; min-width: 460px; background: var(--panel-bg);
+            border-right: 2px solid var(--border); padding: 16px 12px 20px;
+            overflow-y: auto; max-height: 100vh; position: sticky; top: 0; z-index: 10;
+            display: flex; flex-direction: column; gap: 8px;
+            scrollbar-width: thin; scrollbar-color: #3a3020 #100e0a;
         }
-        .config-panel::-webkit-scrollbar {
-            width: 5px;
-        }
-        .config-panel::-webkit-scrollbar-track {
-            background: #100e0a;
-        }
-        .config-panel::-webkit-scrollbar-thumb {
-            background: #3a3020;
-            border-radius: 3px;
-        }
-        .panel-header {
-            text-align: center;
-            padding: 6px 0 10px;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 2px;
-            flex-shrink: 0;
-        }
-        .panel-header .logo-icon {
-            font-size: 1.8em;
-            display: block;
-            margin-bottom: 2px;
-        }
-        .panel-header h2 {
-            font-size: 1.05em;
-            color: var(--gold-light);
-            letter-spacing: 2px;
-            font-weight: 700;
-            margin: 0;
-        }
-        .panel-header .ver {
-            font-size: 0.62em;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-        }
-        /* Input area */
-        .input-area {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex-shrink: 0;
-            padding: 4px 0 6px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 2px;
-        }
+        .config-panel::-webkit-scrollbar { width: 5px; }
+        .config-panel::-webkit-scrollbar-track { background: #100e0a; }
+        .config-panel::-webkit-scrollbar-thumb { background: #3a3020; border-radius: 3px; }
+        .panel-header { text-align: center; padding: 4px 0 10px; border-bottom: 2px solid var(--border); flex-shrink: 0; }
+        .panel-header .logo-icon { font-size: 1.8em; display: block; margin-bottom: 2px; }
+        .panel-header h2 { font-size: 1.1em; color: var(--gold-light); letter-spacing: 2px; font-weight: 700; }
+        .panel-header .ver { font-size: 0.62em; color: var(--text-dim); letter-spacing: 1px; }
+        .input-area { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+        .input-area label { font-size: 0.7em; color: var(--text-dim); letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
         .input-area input {
-            width: 100%;
-            background: #0d0b08;
-            border: 2px solid var(--border);
-            color: var(--text-bright);
-            padding: 10px 12px;
-            border-radius: var(--radius-sm);
-            font-size: 0.88em;
-            font-family: var(--font-sans);
-            letter-spacing: 0.5px;
-            transition: var(--transition);
+            width: 100%; background: #0d0b08; border: 2px solid var(--border); color: var(--text-bright);
+            padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.88em;
+            font-family: var(--font-sans); letter-spacing: 0.5px; transition: var(--transition);
         }
-        .input-area input:focus {
-            outline: none;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 6px rgba(201, 169, 110, 0.05);
-        }
-        .input-area input::placeholder {
-            color: #555;
-        }
-        .input-area label {
-            font-size: 0.7em;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-        /* Config sections */
-        .config-section {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            transition: var(--transition);
-            flex-shrink: 0;
-        }
-        .config-section.open {
-            border-color: #3a2a10;
-        }
+        .input-area input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 6px rgba(201,169,110,0.05); }
+        .input-area input::placeholder { color: #555; }
+        .config-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; flex-shrink: 0; }
+        .config-section.open { border-color: #3a2a10; }
         .section-title {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 9px 10px;
-            cursor: pointer;
-            user-select: none;
-            font-weight: 700;
-            font-size: 0.76em;
-            letter-spacing: 1px;
-            color: var(--text-bright);
-            background: #16120d;
-            transition: var(--transition);
-            border-bottom: 1px solid transparent;
+            display: flex; align-items: center; gap: 6px; padding: 9px 10px; cursor: pointer;
+            user-select: none; font-weight: 700; font-size: 0.78em; letter-spacing: 1px;
+            color: var(--text-bright); background: #16120d; border-bottom: 1px solid transparent;
         }
-        .section-title:hover {
-            color: var(--gold-light);
-            background: #1c1710;
-        }
-        .config-section.open .section-title {
-            border-bottom-color: var(--border);
-            color: var(--gold-light);
-            background: #1c1710;
-        }
-        .section-title .arrow {
-            margin-left: auto;
-            transition: transform 0.3s;
-            font-size: 0.65em;
-            color: var(--text-dim);
-            flex-shrink: 0;
-        }
-        .config-section.open .section-title .arrow {
-            transform: rotate(180deg);
-            color: var(--gold-light);
-        }
-        .section-body {
-            display: none;
-            padding: 8px 10px;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-        .config-section.open .section-body {
-            display: flex;
-        }
+        .section-title:hover { color: var(--gold-light); background: #1c1710; }
+        .config-section.open .section-title { border-bottom-color: var(--border); color: var(--gold-light); background: #1c1710; }
+        .section-title .arrow { margin-left: auto; transition: transform 0.3s; font-size: 0.65em; color: var(--text-dim); }
+        .config-section.open .section-title .arrow { transform: rotate(180deg); color: var(--gold-light); }
+        .section-body { display: none; padding: 8px 10px; flex-wrap: wrap; gap: 5px; }
+        .config-section.open .section-body { display: flex; }
         .section-desc {
-            width: 100%;
-            font-size: 0.65em;
-            color: var(--text-dim);
-            letter-spacing: 0.5px;
-            line-height: 1.4;
-            margin-bottom: 4px;
-            padding: 0 2px;
+            width: 100%; font-size: 0.64em; color: var(--text-dim); line-height: 1.4;
+            margin-bottom: 4px; padding: 2px 4px; background: rgba(0,0,0,0.2);
+            border-radius: 4px; border-left: 2px solid #3a2a10;
         }
-        .section-desc strong {
-            color: #b89560;
-        }
-        /* Sub-group within section */
+        .section-desc strong { color: #b89560; }
         .sub-group-label {
-            width: 100%;
-            font-size: 0.66em;
-            font-weight: 700;
-            color: #b89560;
-            letter-spacing: 1px;
-            margin-top: 4px;
-            margin-bottom: 2px;
-            padding-left: 2px;
-            border-left: 2px solid var(--gold-dark);
+            width: 100%; font-size: 0.68em; font-weight: 700; color: #b89560;
+            letter-spacing: 1px; margin-top: 6px; margin-bottom: 2px; padding-left: 4px;
+            border-left: 3px solid var(--gold-dark);
         }
-        /* Tags */
         .btn-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 10px;
-            border-radius: 14px;
-            font-size: 0.7em;
-            cursor: pointer;
-            border: 1.5px solid var(--border);
-            background: #0d0b08;
-            color: var(--text-dim);
-            letter-spacing: 0.5px;
-            transition: var(--transition);
-            white-space: nowrap;
-            user-select: none;
-            font-weight: 500;
+            display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
+            border-radius: 14px; font-size: 0.7em; cursor: pointer; border: 1.5px solid var(--border);
+            background: #0d0b08; color: var(--text-dim); letter-spacing: 0.5px;
+            transition: var(--transition); white-space: nowrap; user-select: none; font-weight: 500;
         }
-        .btn-tag:hover {
-            border-color: #6b5a30;
-            color: #d4c8a0;
-            background: #1a1610;
-        }
+        .btn-tag:hover { border-color: #6b5a30; color: #d4c8a0; background: #1a1610; }
         .btn-tag.selected {
-            border-color: var(--gold) !important;
-            background: #2a2010 !important;
-            color: var(--gold-light) !important;
-            font-weight: 700;
-            box-shadow: 0 0 10px rgba(201, 169, 110, 0.18);
+            border-color: var(--gold) !important; background: #2a2010 !important;
+            color: var(--gold-light) !important; font-weight: 700; box-shadow: 0 0 12px rgba(201,169,110,0.22);
         }
         .color-swatch {
-            width: 16px;
-            height: 16px;
-            border-radius: 3px;
-            display: inline-block;
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 16px; height: 16px; border-radius: 3px; display: inline-block;
+            flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2);
         }
-        .color-swatch.dual {
-            background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
-            border-radius: 3px;
+        .color-swatch.dual { background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%); }
+        .btn-tag.color-btn { gap: 6px; padding: 5px 9px; border-radius: 16px; font-size: 0.68em; }
+
+        .btn-type-card {
+            display: flex; flex-direction: column; width: 100%; padding: 10px 12px;
+            border-radius: var(--radius-sm); cursor: pointer; border: 2px solid var(--border);
+            background: #0d0b08; color: var(--text-dim); transition: var(--transition);
+            user-select: none; text-align: left; gap: 4px;
         }
-        .btn-tag.color-btn {
-            gap: 6px;
-            padding: 5px 9px;
-            border-radius: 16px;
-            font-size: 0.68em;
+        .btn-type-card:hover { border-color: #6b5a30; background: #1a1610; color: #d4c8a0; }
+        .btn-type-card.selected {
+            border-color: var(--gold) !important; background: #2a2010 !important;
+            color: var(--gold-light) !important; font-weight: 700; box-shadow: 0 0 16px rgba(201,169,110,0.28);
         }
-        /* Generate button */
+        .btn-type-card .type-name { font-size: 0.82em; font-weight: 700; letter-spacing: 1px; }
+        .btn-type-card .type-desc { font-size: 0.66em; line-height: 1.4; opacity: 0.8; }
+        .btn-type-card .type-desc strong { color: #b89560; }
+        .btn-type-card.selected .type-desc strong { color: #f0d080; }
+
         .btn-generate-main {
             background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 25%, #b8861e 70%, #8b6914 100%);
-            color: #fff;
-            border: none;
-            padding: 13px 16px;
-            border-radius: var(--radius);
-            font-size: 0.9em;
-            font-weight: 800;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: all 0.35s;
-            text-transform: uppercase;
-            box-shadow: 0 6px 28px rgba(180, 60, 20, 0.5);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-            width: 100%;
-            flex-shrink: 0;
-            margin-top: 2px;
+            color: #fff; border: none; padding: 14px 16px; border-radius: var(--radius);
+            font-size: 0.92em; font-weight: 800; letter-spacing: 2px; cursor: pointer;
+            transition: all 0.35s; text-transform: uppercase; box-shadow: 0 6px 28px rgba(180,60,20,0.5);
+            text-align: center; width: 100%; flex-shrink: 0; margin-top: 4px; position: relative; overflow: hidden;
         }
-        .btn-generate-main:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 36px rgba(200, 80, 30, 0.6);
-            filter: brightness(1.1);
-        }
-        .btn-generate-main:active {
-            transform: scale(0.96);
-            transition: all 0.1s;
-        }
+        .btn-generate-main:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(200,80,30,0.6); filter: brightness(1.1); }
+        .btn-generate-main:active { transform: scale(0.96); transition: 0.1s; }
         .btn-generate-main::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.07) 50%, transparent 60%);
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.07) 50%, transparent 60%);
             animation: shimmer 2.5s infinite;
         }
-        @keyframes shimmer {
-            0% {
-                transform: translateX(-100%) rotate(45deg);
-            }
-            100% {
-                transform: translateX(100%) rotate(45deg);
-            }
-        }
-        /* ========== RIGHT RESULT PANEL ========== */
-        .result-panel {
-            flex: 1;
-            padding: 16px 18px 40px;
-            overflow-y: auto;
-            max-height: 100vh;
-            position: sticky;
-            top: 0;
-        }
-        .result-header {
-            text-align: center;
-            padding: 10px 0 14px;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 12px;
-        }
+        @keyframes shimmer { 0%{ transform: translateX(-100%) rotate(45deg); } 100%{ transform: translateX(100%) rotate(45deg); } }
+        .result-panel { flex: 1; padding: 16px 18px 40px; overflow-y: auto; max-height: 100vh; position: sticky; top: 0; }
+        .result-header { text-align: center; padding: 8px 0 12px; border-bottom: 2px solid var(--border); margin-bottom: 12px; }
         .result-header h1 {
-            font-size: 1.8em;
-            font-weight: 800;
-            letter-spacing: 2px;
+            font-size: 1.8em; font-weight: 800; letter-spacing: 2px;
             background: linear-gradient(180deg, #f5e6c8 0%, #c9a96e 50%, #8b6914 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
-            margin: 0 0 2px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); margin-bottom: 2px;
         }
-        .result-header .sub-info {
-            font-size: 0.76em;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-        }
+        .result-header .sub-info { font-size: 0.76em; color: var(--text-dim); letter-spacing: 1px; }
         .stats-row {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 0.75em;
-            color: var(--text-dim);
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-            padding: 4px 0;
+            display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+            font-size: 0.75em; color: var(--text-dim); margin-bottom: 8px; padding: 4px 0;
         }
-        .stats-row .stat-num {
-            font-weight: 700;
-            color: var(--gold-light);
-            font-size: 1.05em;
-        }
-        .stats-row .sep {
-            width: 1px;
-            height: 14px;
-            background: var(--border);
-            align-self: center;
-        }
-        /* Design group */
+        .stats-row .stat-num { font-weight: 700; color: var(--gold-light); font-size: 1.05em; }
+        .stats-row .sep { width: 1px; height: 14px; background: var(--border); align-self: center; }
         .design-group {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            margin-bottom: 18px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-            transition: var(--transition);
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+            margin-bottom: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
         }
-        .design-group:hover {
-            border-color: #4a3a20;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-        }
+        .design-group:hover { border-color: #4a3a20; box-shadow: 0 8px 28px rgba(0,0,0,0.55); }
         .group-header {
-            background: #1d1812;
-            padding: 11px 14px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            cursor: pointer;
-            user-select: none;
-            transition: background 0.2s;
+            background: #1d1812; padding: 11px 14px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; user-select: none;
         }
-        .group-header:hover {
-            background: #231d15;
-        }
-        .group-num {
-            background: var(--gold-dark);
-            color: #fff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 0.78em;
-            flex-shrink: 0;
-        }
-        .group-title {
-            font-weight: 700;
-            font-size: 0.9em;
-            color: var(--text-bright);
-            letter-spacing: 0.5px;
-        }
-        .group-meta {
-            font-size: 0.68em;
-            color: var(--text-dim);
-            margin-left: auto;
-            text-align: right;
-        }
-        .group-toggle {
-            font-size: 1em;
-            color: var(--gold-light);
-            transition: transform 0.3s;
-            flex-shrink: 0;
-        }
-        .design-group.collapsed .group-toggle {
-            transform: rotate(-90deg);
-        }
-        .design-group.collapsed .matrix-wrap,
-        .design-group.collapsed .master-comment {
-            display: none;
-        }
+        .group-header:hover { background: #231d15; }
+        .group-num { background: var(--gold-dark); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78em; flex-shrink: 0; }
+        .group-title { font-weight: 700; font-size: 0.9em; color: var(--text-bright); letter-spacing: 0.5px; }
+        .group-meta { font-size: 0.68em; color: var(--text-dim); margin-left: auto; text-align: right; }
+        .group-toggle { font-size: 1em; color: var(--gold-light); transition: transform 0.3s; flex-shrink: 0; }
+        .design-group.collapsed .group-toggle { transform: rotate(-90deg); }
+        .design-group.collapsed .matrix-wrap, .design-group.collapsed .master-comment { display: none; }
         .master-comment {
-            background: #1a140e;
-            border-left: 3px solid var(--gold);
-            padding: 7px 10px;
-            margin: 0 10px 6px;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            font-size: 0.72em;
-            color: #c9b896;
-            font-style: italic;
-            letter-spacing: 0.5px;
+            background: #1a140e; border-left: 3px solid var(--gold); padding: 7px 10px;
+            margin: 0 10px 6px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.72em; color: #c9b896; font-style: italic;
         }
-        .master-comment::before {
-            content: '🔧 老法师点评：';
-            font-weight: 700;
-            font-style: normal;
-            color: var(--gold-light);
-            margin-right: 3px;
-        }
-        .matrix-wrap {
-            padding: 6px 8px 10px;
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 7px;
-        }
-        .cell-card {
-            background: #0d0b08;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 9px;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            min-height: 120px;
-            position: relative;
-        }
-        .cell-card:hover {
-            border-color: #555;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-            z-index: 2;
-        }
-        .cell-card.row-3d {
-            border-left: 3px solid #4a90d9;
-        }
-        .cell-card.row-flat {
-            border-left: 3px solid #e8573a;
-        }
-        .cell-card.row-line {
-            border-left: 3px solid #999;
-            background: #fafaf8;
-            color: #333;
-        }
-        .cell-card.row-line .cell-prompt {
-            color: #444;
-        }
-        .cell-card.row-line .mock-img {
-            background: #fff;
-            border: 1px solid #ddd;
-        }
-        .cell-labels {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
-        .cell-type-tag {
-            font-size: 0.58em;
-            font-weight: 700;
-            letter-spacing: 1.3px;
-            padding: 2px 6px;
-            border-radius: 7px;
-            text-transform: uppercase;
-        }
-        .tag-3d {
-            background: #1e3a5f;
-            color: #8cc8ff;
-        }
-        .tag-flat {
-            background: #5f2a1e;
-            color: #ffb09c;
-        }
-        .tag-line {
-            background: #e0e0e0;
-            color: #444;
-        }
-        .tag-view {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-dim);
-            font-size: 0.55em;
-            letter-spacing: 1px;
-            padding: 1px 5px;
-            border-radius: 5px;
-        }
-        .cell-card.row-line .tag-view {
-            border-color: #ccc;
-            color: #666;
-        }
-        .mock-img {
-            width: 100%;
-            height: 65px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5em;
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-            letter-spacing: 1px;
-        }
-        .mock-3d {
-            background: linear-gradient(160deg, #1a2a3a 0%, #0d1b2a 30%, #1e3550 60%, #0a1220 100%);
-            box-shadow: inset 0 0 40px rgba(30, 100, 200, 0.12), 0 3px 12px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            color: rgba(255, 220, 150, 0.55);
-        }
-        .mock-flat {
-            background: linear-gradient(135deg, #e8573a 0%, #c0392b 40%, #ff6b4a 100%);
-            box-shadow: 0 3px 10px rgba(200, 60, 30, 0.3);
-            border: 2px solid rgba(255, 255, 255, 0.12);
-            color: #fff;
-        }
-        .mock-line {
-            background: #ffffff;
-            border: 1.5px solid #333;
-            color: #333;
-        }
-        .mock-line::before {
-            content: '';
-            position: absolute;
-            inset: 5px;
-            border: 1px dashed #ccc;
-            border-radius: 2px;
-            pointer-events: none;
-        }
+        .master-comment::before { content: '🔧 老法师点评：'; font-weight: 700; font-style: normal; color: var(--gold-light); margin-right: 3px; }
+        .matrix-wrap { padding: 6px 8px 10px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+        .cell-card { background: #0d0b08; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px; transition: var(--transition); display: flex; flex-direction: column; gap: 5px; min-height: 120px; }
+        .cell-card:hover { border-color: #555; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.5); z-index: 2; }
+        .cell-card.row-3d { border-left: 3px solid #4a90d9; }
+        .cell-card.row-flat { border-left: 3px solid #e8573a; }
+        .cell-card.row-line { border-left: 3px solid #999; background: #fafaf8; color: #333; }
+        .cell-card.row-line .cell-prompt { color: #444; }
+        .cell-card.row-line .mock-img { background: #fff; border: 1px solid #ddd; }
+        .cell-labels { display: flex; gap: 4px; flex-wrap: wrap; }
+        .cell-type-tag { font-size: 0.58em; font-weight: 700; letter-spacing: 1.3px; padding: 2px 6px; border-radius: 7px; text-transform: uppercase; }
+        .tag-3d { background: #1e3a5f; color: #8cc8ff; }
+        .tag-flat { background: #5f2a1e; color: #ffb09c; }
+        .tag-line { background: #e0e0e0; color: #444; }
+        .tag-view { background: transparent; border: 1px solid var(--border); color: var(--text-dim); font-size: 0.55em; letter-spacing: 1px; padding: 1px 5px; border-radius: 5px; }
+        .cell-card.row-line .tag-view { border-color: #ccc; color: #666; }
+        .mock-img { width: 100%; height: 65px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.5em; flex-shrink: 0; position: relative; overflow: hidden; }
+        .mock-3d { background: linear-gradient(160deg, #1a2a3a 0%, #0d1b2a 30%, #1e3550 60%); box-shadow: inset 0 0 40px rgba(30,100,200,0.12), 0 3px 12px rgba(0,0,0,0.5); color: rgba(255,220,150,0.55); }
+        .mock-flat { background: linear-gradient(135deg, #e8573a 0%, #c0392b 40%, #ff6b4a 100%); box-shadow: 0 3px 10px rgba(200,60,30,0.3); color: #fff; }
+        .mock-line { background: #ffffff; border: 1.5px solid #333; color: #333; }
+        .mock-line::before { content: ''; position: absolute; inset: 5px; border: 1px dashed #ccc; border-radius: 2px; pointer-events: none; }
         .cell-prompt {
-            font-size: 0.6em;
-            color: #888;
-            line-height: 1.3;
-            font-family: var(--font-mono);
-            word-break: break-all;
-            max-height: 36px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.2s;
+            font-size: 0.6em; color: #888; line-height: 1.3; font-family: var(--font-mono);
+            word-break: break-all; max-height: 36px; overflow: hidden; cursor: pointer;
+            transition: all 0.2s; user-select: text;
         }
-        .cell-prompt:hover {
-            color: #ccc;
-            max-height: none;
-            overflow: visible;
-            background: #1a1612;
-            padding: 5px 6px;
-            border-radius: 4px;
-            z-index: 5;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-        }
-        .cell-card.row-line .cell-prompt:hover {
-            color: #111;
-            background: #f0f0f0;
-        }
-        .copy-hint {
-            font-size: 0.5em;
-            color: var(--gold-light);
-            opacity: 0;
-            transition: opacity 0.2s;
-            text-align: right;
-        }
-        .cell-card:hover .copy-hint {
-            opacity: 0.65;
-        }
-        .cell-card.row-line .copy-hint {
-            color: #666;
-        }
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-        }
-        .empty-state .big-icon {
-            font-size: 3.5em;
-            display: block;
-            margin-bottom: 10px;
-            opacity: 0.45;
-        }
-        /* Toast */
+        .cell-prompt:hover { color: #ccc; max-height: none; overflow: visible; background: #1a1612; padding: 5px 6px; border-radius: 4px; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,0.6); }
+        .cell-card.row-line .cell-prompt:hover { color: #111; background: #f0f0f0; }
+        .copy-hint { font-size: 0.5em; color: var(--gold-light); opacity: 0; transition: opacity 0.2s; text-align: right; }
+        .cell-card:hover .copy-hint { opacity: 0.65; }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-dim); }
+        .empty-state .big-icon { font-size: 3.5em; display: block; margin-bottom: 10px; opacity: 0.45; }
         .toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(120px);
-            background: #2a1f0e;
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            padding: 10px 22px;
-            border-radius: 20px;
-            font-size: 0.8em;
-            letter-spacing: 1px;
-            z-index: 999;
-            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: none;
-            white-space: nowrap;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(120px);
+            background: #2a1f0e; border: 1px solid var(--gold); color: var(--gold-light);
+            padding: 10px 22px; border-radius: 20px; font-size: 0.8em; z-index: 999;
+            transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275);
+            pointer-events: none; white-space: nowrap; max-width: 90vw; text-overflow: ellipsis; overflow: hidden;
         }
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-        }
-        /* Responsive */
+        .toast.show { transform: translateX(-50%) translateY(0); }
         @media (max-width: 1000px) {
-            .app-layout {
-                flex-direction: column;
-            }
-            .config-panel {
-                width: 100%;
-                min-width: 100%;
-                max-height: none;
-                position: relative;
-                border-right: none;
-                border-bottom: 2px solid var(--border);
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: 5px;
-                padding: 8px;
-            }
-            .config-panel>* {
-                flex: 1 1 auto;
-                min-width: 130px;
-            }
-            .config-panel .panel-header,
-            .config-panel .input-area,
-            .config-panel .btn-generate-main {
-                flex: 1 1 100%;
-            }
-            .result-panel {
-                max-height: none;
-                position: relative;
-                padding: 10px;
-            }
-            .matrix-wrap {
-                grid-template-columns: 1fr 1fr;
-                gap: 5px;
-            }
-            .cell-card {
-                min-height: 95px;
-                padding: 6px;
-            }
-            .mock-img {
-                height: 50px;
-            }
-            .cell-prompt {
-                font-size: 0.53em;
-            }
+            .app-layout { flex-direction: column; }
+            .config-panel { width: 100%; min-width: 100%; max-height: none; position: relative; border-right: none; border-bottom: 2px solid var(--border); flex-direction: row; flex-wrap: wrap; gap: 5px; padding: 8px; }
+            .config-panel>* { flex: 1 1 auto; min-width: 130px; }
+            .config-panel .panel-header, .config-panel .input-area, .config-panel .btn-generate-main { flex: 1 1 100%; }
+            .result-panel { max-height: none; position: relative; padding: 10px; }
+            .matrix-wrap { grid-template-columns: 1fr 1fr; gap: 5px; }
         }
-        @media (max-width: 500px) {
-            .matrix-wrap {
-                grid-template-columns: 1fr;
-            }
-            .btn-tag {
-                font-size: 0.63em;
-                padding: 4px 7px;
-            }
-            .section-title {
-                font-size: 0.68em;
-                padding: 6px 8px;
-            }
-        }
+        @media (max-width: 500px) { .matrix-wrap { grid-template-columns: 1fr; } }
         @media print {
-            body {
-                background: #fff;
-                color: #000;
-            }
-            .config-panel,
-            .toast,
-            .stats-row,
-            .copy-hint,
-            .btn-generate-main,
-            .master-comment {
-                display: none !important;
-            }
-            .result-panel {
-                max-height: none;
-                position: static;
-                padding: 0;
-            }
-            .design-group {
-                break-inside: avoid;
-                border: 1px solid #000;
-                box-shadow: none;
-                margin-bottom: 6px;
-            }
-            .cell-card {
-                border: 1px solid #000;
-                background: #fff;
-                color: #000;
-            }
-            .cell-card.row-line {
-                background: #fff;
-            }
-            .mock-img {
-                border: 1px solid #000;
-            }
-            .result-header h1 {
-                -webkit-text-fill-color: #000;
-                color: #000;
-            }
+            body { background: #fff; color: #000; }
+            .config-panel, .toast, .stats-row, .copy-hint, .btn-generate-main, .master-comment { display: none !important; }
+            .design-group { break-inside: avoid; border: 1px solid #000; box-shadow: none; }
+            .cell-card { border: 1px solid #000; background: #fff; color: #000; }
+            .cell-card.row-line { background: #fff; }
+            .mock-img { border: 1px solid #000; }
+            .result-header h1 { -webkit-text-fill-color: #000; color: #000; }
         }
     </style>
 </head>
 <body>
-    <div class="app-layout">
-        <!-- ==================== LEFT CONFIG PANEL ==================== -->
-        <aside class="config-panel" id="configPanel">
-            <div class="panel-header">
-                <span class="logo-icon">🏗️</span>
-                <h2>彩车设计大师 V3.0</h2>
-                <span class="ver">25年国家级彩车工程经验 · 施工队直出图</span>
-            </div>
-            <!-- 主题输入区 -->
-            <div class="input-area">
-                <label>📐 主题名称（必填）</label>
-                <input type="text" id="themeInput" placeholder="例如：龙腾盛世、航天逐梦、丝路花雨…" value="龙腾盛世">
-                <label>📝 副标题（可选）</label>
-                <input type="text" id="subtitleInput" placeholder="例如：2026新春巡游·国潮典藏">
-            </div>
-            <!-- 彩车类型 -->
-            <div class="config-section open" id="sec-type">
-                <div class="section-title" data-section="sec-type">🎯 彩车类型 <span class="arrow">▼</span></div>
-                <div class="section-body" id="typeTags">
-                    <span class="section-desc"><strong>节庆类：</strong>春节、元宵、国庆、中秋、圣诞、跨年、花车巡游 | 喜庆·高饱和颜色·灯光丰富·IP形象明显·夜景效果强 | 常见元素：龙凤、祥云、灯笼、花卉、福字、瑞兽、烟花纹样</span>
-                    <span class="btn-tag selected" data-val="节庆类">🏮 节庆类</span>
-                    <span class="section-desc"><strong>商业巡游：</strong>品牌活动、商场巡游、开业、广告宣传 | LOGO巨大化·强品牌识别·高级感·年轻化·打卡传播 | 行业：汽车、美妆、AI科技、游戏、饮料、潮牌、手机品牌</span>
-                    <span class="btn-tag" data-val="商业巡游">🏢 商业巡游</span>
-                    <span class="section-desc"><strong>婚礼彩车：</strong>浪漫·梦幻·花艺为主·灯光柔和·白金色体系 | 材质：鲜花、仿真花、欧根纱、亚克力、镜面不锈钢</span>
-                    <span class="btn-tag" data-val="婚礼彩车">💒 婚礼彩车</span>
-                    <span class="section-desc"><strong>景区主题：</strong>IP化·神话感·沉浸感·巨型雕塑化 | 适合：夜游、文旅、景区巡游</span>
-                    <span class="btn-tag" data-val="景区主题">🏯 景区主题</span>
-                    <span class="section-desc"><strong>科技未来：</strong>AI感·机械感·发光结构·未来城市风 | 常用：LED屏、镜面金属、动态灯带、激光、全息</span>
-                    <span class="btn-tag" data-val="科技未来">🤖 科技未来</span>
+<div class="app-layout">
+    <aside class="config-panel" id="configPanel">
+        <div class="panel-header">
+            <span class="logo-icon">🏗️</span>
+            <h2>彩车设计大师 V3.0</h2>
+            <span class="ver">25年国家级彩车工程经验 · 施工队直出图</span>
+        </div>
+        <div class="input-area">
+            <label>📐 主题名称（必填）</label>
+            <input type="text" id="themeInput" placeholder="例如：龙腾盛世、航天逐梦…" value="龙腾盛世">
+            <label>📝 副标题（可选）</label>
+            <input type="text" id="subtitleInput" placeholder="例如：2026新春巡游·国潮典藏">
+        </div>
+        <div class="config-section open" id="sec-type">
+            <div class="section-title" data-section="sec-type">🎯 彩车类型（点击按钮选择） <span class="arrow">▼</span></div>
+            <div class="section-body" id="typeTags" style="flex-direction:column;gap:8px;">
+                <div class="btn-type-card selected" data-val="节庆类">
+                    <span class="type-name">节庆类</span>
+                    <span class="type-desc"><strong>适合：</strong>春节、元宵、国庆、中秋、圣诞、跨年、花车巡游<br><strong>特点：</strong>喜庆·高饱和颜色·灯光丰富·IP形象明显·夜景效果强<br><strong>常见元素：</strong>龙凤、祥云、灯笼、花卉、福字、瑞兽、烟花纹样</span>
+                </div>
+                <div class="btn-type-card" data-val="商业巡游">
+                    <span class="type-name">商业巡游</span>
+                    <span class="type-desc"><strong>适合：</strong>品牌活动、商场巡游、开业、广告宣传<br><strong>特点：</strong>LOGO巨大化·强品牌识别·高级感·年轻化·打卡传播<br><strong>常见行业：</strong>汽车、美妆、AI科技、游戏、饮料、潮牌、手机品牌</span>
+                </div>
+                <div class="btn-type-card" data-val="婚礼彩车">
+                    <span class="type-name">婚礼彩车</span>
+                    <span class="type-desc"><strong>特点：</strong>浪漫·梦幻·花艺为主·灯光柔和·白金色体系<br><strong>常见材质：</strong>鲜花、仿真花、欧根纱、亚克力、镜面不锈钢</span>
+                </div>
+                <div class="btn-type-card" data-val="景区主题">
+                    <span class="type-name">景区主题</span>
+                    <span class="type-desc"><strong>特点：</strong>IP化·神话感·沉浸感·巨型雕塑化<br><strong>适合：</strong>夜游、文旅、景区巡游</span>
+                </div>
+                <div class="btn-type-card" data-val="科技未来">
+                    <span class="type-name">科技未来</span>
+                    <span class="type-desc"><strong>特点：</strong>AI感·机械感·发光结构·未来城市风<br><strong>常用：</strong>LED屏、镜面金属、动态灯带、激光、全息</span>
                 </div>
             </div>
-            <!-- 尺寸系统 -->
-            <div class="config-section" id="sec-size">
-                <div class="section-title" data-section="sec-size">📏 尺寸系统（必须标准化） <span class="arrow">▼</span></div>
-                <div class="section-body" id="sizeTags">
-                    <span class="section-desc">小型彩车：长3~5m·高2.5~3m——适合商场巡游 | 中型彩车：长6~10m·高4~5m——适合城市活动 | 大型彩车：长12~20m·高6~10m——适合大型庆典</span>
-                    <span class="btn-tag" data-val="小型3-5m">小型 3~5m</span>
-                    <span class="btn-tag selected" data-val="中型6-10m">中型 6~10m</span>
-                    <span class="btn-tag" data-val="大型12-20m">大型 12~20m</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-size">
+            <div class="section-title" data-section="sec-size">📏 尺寸系统（必须标准化） <span class="arrow">▼</span></div>
+            <div class="section-body" id="sizeTags">
+                <span class="section-desc">小型彩车：长3~5m·高2.5~3m——适合商场巡游 | 中型彩车：长6~10m·高4~5m——适合城市活动 | 大型彩车：长12~20m·高6~10m——适合大型庆典</span>
+                <span class="btn-tag" data-val="小型3-5m">小型 3~5m</span>
+                <span class="btn-tag selected" data-val="中型6-10m">中型 6~10m</span>
+                <span class="btn-tag" data-val="大型12-20m">大型 12~20m</span>
             </div>
-            <!-- 底盘结构 -->
-            <div class="config-section" id="sec-chassis">
-                <div class="section-title" data-section="sec-chassis">🚛 底盘结构（决定彩车安全） <span class="arrow">▼</span></div>
-                <div class="section-body" id="chassisTags">
-                    <span class="btn-tag selected" data-val="卡车底盘">卡车底盘</span>
-                    <span class="btn-tag" data-val="电动车底盘">电动车底盘</span>
-                    <span class="btn-tag" data-val="拖挂底盘">拖挂底盘</span>
-                    <span class="btn-tag" data-val="高尔夫车改装">高尔夫车改装</span>
-                    <span class="btn-tag" data-val="新能源巡游车">新能源巡游车</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-chassis">
+            <div class="section-title" data-section="sec-chassis">🚛 底盘结构（决定彩车安全） <span class="arrow">▼</span></div>
+            <div class="section-body" id="chassisTags">
+                <span class="btn-tag selected" data-val="卡车底盘">卡车底盘</span>
+                <span class="btn-tag" data-val="电动车底盘">电动车底盘</span>
+                <span class="btn-tag" data-val="拖挂底盘">拖挂底盘</span>
+                <span class="btn-tag" data-val="高尔夫车改装">高尔夫车改装</span>
+                <span class="btn-tag" data-val="新能源巡游车">新能源巡游车</span>
             </div>
-            <!-- 骨架结构 -->
-            <div class="config-section" id="sec-frame">
-                <div class="section-title" data-section="sec-frame">🔩 骨架结构 <span class="arrow">▼</span></div>
-                <div class="section-body" id="frameTags">
-                    <span class="sub-group-label">金属结构</span>
-                    <span class="btn-tag selected" data-val="镀锌钢管">镀锌钢管</span>
-                    <span class="btn-tag" data-val="方钢">方钢</span>
-                    <span class="btn-tag" data-val="不锈钢管">不锈钢管</span>
-                    <span class="btn-tag" data-val="铝合金骨架">铝合金骨架</span>
-                    <span class="sub-group-label">木结构</span>
-                    <span class="btn-tag" data-val="木龙骨">木龙骨</span>
-                    <span class="btn-tag" data-val="多层板">多层板</span>
-                    <span class="btn-tag" data-val="欧松板">欧松板</span>
-                    <span class="sub-group-label">轻量结构</span>
-                    <span class="btn-tag" data-val="PVC管">PVC管</span>
-                    <span class="btn-tag" data-val="铝型材">铝型材</span>
-                    <span class="btn-tag" data-val="泡沫雕塑骨架">泡沫雕塑骨架</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-frame">
+            <div class="section-title" data-section="sec-frame">🔩 骨架结构 <span class="arrow">▼</span></div>
+            <div class="section-body" id="frameTags">
+                <span class="sub-group-label">金属结构</span>
+                <span class="btn-tag selected" data-val="镀锌钢管">镀锌钢管</span>
+                <span class="btn-tag" data-val="方钢">方钢</span>
+                <span class="btn-tag" data-val="不锈钢管">不锈钢管</span>
+                <span class="btn-tag" data-val="铝合金骨架">铝合金骨架</span>
+                <span class="sub-group-label">木结构</span>
+                <span class="btn-tag" data-val="木龙骨">木龙骨</span>
+                <span class="btn-tag" data-val="多层板">多层板</span>
+                <span class="btn-tag" data-val="欧松板">欧松板</span>
+                <span class="sub-group-label">轻量结构</span>
+                <span class="btn-tag" data-val="PVC管">PVC管</span>
+                <span class="btn-tag" data-val="铝型材">铝型材</span>
+                <span class="btn-tag" data-val="泡沫雕塑骨架">泡沫雕塑骨架</span>
             </div>
-            <!-- 彩车材质系统 -->
-            <div class="config-section open" id="sec-material">
-                <div class="section-title" data-section="sec-material">🎨 彩车材质系统（最核心） <span class="arrow">▼</span></div>
-                <div class="section-body" id="materialTags">
-                    <span class="sub-group-label">（1）基础结构材质</span>
-                    <span class="btn-tag" data-val="方钢-承重强-大型彩车">方钢（承重强·大型彩车）</span>
-                    <span class="btn-tag" data-val="镀锌钢管-防锈-户外">镀锌钢管（防锈·户外）</span>
-                    <span class="btn-tag" data-val="铝合金-轻量化-高端科技">铝合金（轻量化·高端科技彩车）</span>
-                    <span class="btn-tag" data-val="不锈钢-高级感-商业巡游">不锈钢（高级感·商业巡游）</span>
-                    <span class="btn-tag" data-val="木工板-易施工-临时活动">木工板（易施工·临时活动）</span>
-                    <span class="sub-group-label">（2）表面造型材质 — 泡沫雕塑类</span>
-                    <span class="section-desc">特点：可雕刻·成本低·易做大型异形 | 适合：卡通、IP、龙凤</span>
-                    <span class="btn-tag selected" data-val="高密度泡沫">高密度泡沫</span>
-                    <span class="btn-tag" data-val="EPS泡沫">EPS泡沫</span>
-                    <span class="btn-tag" data-val="PU发泡">PU发泡</span>
-                    <span class="sub-group-label">亚克力类</span>
-                    <span class="section-desc">适合：科技感·灯光结构</span>
-                    <span class="btn-tag" data-val="透明亚克力">透明亚克力</span>
-                    <span class="btn-tag" data-val="磨砂亚克力">磨砂亚克力</span>
-                    <span class="btn-tag" data-val="导光亚克力">导光亚克力</span>
-                    <span class="btn-tag" data-val="彩色亚克力">彩色亚克力</span>
-                    <span class="sub-group-label">金属类</span>
-                    <span class="section-desc">适合：未来风·商业高级感</span>
-                    <span class="btn-tag" data-val="镜面不锈钢">镜面不锈钢</span>
-                    <span class="btn-tag" data-val="拉丝不锈钢">拉丝不锈钢</span>
-                    <span class="btn-tag" data-val="钛金板">钛金板</span>
-                    <span class="btn-tag" data-val="穿孔铝板">穿孔铝板</span>
-                    <span class="btn-tag" data-val="铝塑板">铝塑板</span>
-                    <span class="sub-group-label">木质类</span>
-                    <span class="section-desc">适合：国潮·自然风·森系</span>
-                    <span class="btn-tag" data-val="防腐木">防腐木</span>
-                    <span class="btn-tag" data-val="科技木皮">科技木皮</span>
-                    <span class="btn-tag" data-val="木饰面">木饰面</span>
-                    <span class="sub-group-label">软装类</span>
-                    <span class="section-desc">适合：婚礼·梦幻彩车</span>
-                    <span class="btn-tag" data-val="欧根纱">欧根纱</span>
-                    <span class="btn-tag" data-val="绸缎">绸缎</span>
-                    <span class="btn-tag" data-val="雪纺">雪纺</span>
-                    <span class="btn-tag" data-val="丝绸">丝绸</span>
-                    <span class="btn-tag" data-val="灯笼布">灯笼布</span>
-                    <span class="sub-group-label">花艺类</span>
-                    <span class="btn-tag" data-val="鲜花">鲜花</span>
-                    <span class="btn-tag" data-val="仿真花">仿真花</span>
-                    <span class="btn-tag" data-val="永生花">永生花</span>
-                    <span class="btn-tag" data-val="发光花艺">发光花艺</span>
-                    <span class="sub-group-label">透明材质</span>
-                    <span class="btn-tag" data-val="PC耐力板">PC耐力板</span>
-                    <span class="btn-tag" data-val="PET板">PET板</span>
-                    <span class="btn-tag" data-val="玻璃钢FRP">玻璃钢FRP</span>
-                </div>
+        </div>
+        <div class="config-section open" id="sec-material">
+            <div class="section-title" data-section="sec-material">🎨 彩车材质系统（最核心） <span class="arrow">▼</span></div>
+            <div class="section-body" id="materialTags">
+                <span class="sub-group-label">（1）基础结构材质</span>
+                <span class="btn-tag" data-val="方钢-承重强-大型彩车">方钢（承重强·大型彩车）</span>
+                <span class="btn-tag" data-val="镀锌钢管-防锈-户外">镀锌钢管（防锈·户外）</span>
+                <span class="btn-tag" data-val="铝合金-轻量化-高端科技">铝合金（轻量化·高端科技）</span>
+                <span class="btn-tag" data-val="不锈钢-高级感-商业巡游">不锈钢（高级感·商业巡游）</span>
+                <span class="btn-tag" data-val="木工板-易施工-临时活动">木工板（易施工·临时活动）</span>
+                <span class="sub-group-label">（2）表面造型材质 — 泡沫雕塑类</span>
+                <span class="section-desc">特点：可雕刻·成本低·易做大型异形 | 适合：卡通、IP、龙凤</span>
+                <span class="btn-tag selected" data-val="高密度泡沫">高密度泡沫</span>
+                <span class="btn-tag" data-val="EPS泡沫">EPS泡沫</span>
+                <span class="btn-tag" data-val="PU发泡">PU发泡</span>
+                <span class="sub-group-label">亚克力类</span>
+                <span class="section-desc">适合：科技感·灯光结构</span>
+                <span class="btn-tag" data-val="透明亚克力">透明亚克力</span>
+                <span class="btn-tag" data-val="磨砂亚克力">磨砂亚克力</span>
+                <span class="btn-tag" data-val="导光亚克力">导光亚克力</span>
+                <span class="btn-tag" data-val="彩色亚克力">彩色亚克力</span>
+                <span class="sub-group-label">金属类</span>
+                <span class="section-desc">适合：未来风·商业高级感</span>
+                <span class="btn-tag" data-val="镜面不锈钢">镜面不锈钢</span>
+                <span class="btn-tag" data-val="拉丝不锈钢">拉丝不锈钢</span>
+                <span class="btn-tag" data-val="钛金板">钛金板</span>
+                <span class="btn-tag" data-val="穿孔铝板">穿孔铝板</span>
+                <span class="btn-tag" data-val="铝塑板">铝塑板</span>
+                <span class="sub-group-label">木质类</span>
+                <span class="section-desc">适合：国潮·自然风·森系</span>
+                <span class="btn-tag" data-val="防腐木">防腐木</span>
+                <span class="btn-tag" data-val="科技木皮">科技木皮</span>
+                <span class="btn-tag" data-val="木饰面">木饰面</span>
+                <span class="sub-group-label">软装类</span>
+                <span class="section-desc">适合：婚礼·梦幻彩车</span>
+                <span class="btn-tag" data-val="欧根纱">欧根纱</span>
+                <span class="btn-tag" data-val="绸缎">绸缎</span>
+                <span class="btn-tag" data-val="雪纺">雪纺</span>
+                <span class="btn-tag" data-val="丝绸">丝绸</span>
+                <span class="btn-tag" data-val="灯笼布">灯笼布</span>
+                <span class="sub-group-label">花艺类</span>
+                <span class="btn-tag" data-val="鲜花">鲜花</span>
+                <span class="btn-tag" data-val="仿真花">仿真花</span>
+                <span class="btn-tag" data-val="永生花">永生花</span>
+                <span class="btn-tag" data-val="发光花艺">发光花艺</span>
+                <span class="sub-group-label">透明材质</span>
+                <span class="btn-tag" data-val="PC耐力板">PC耐力板</span>
+                <span class="btn-tag" data-val="PET板">PET板</span>
+                <span class="btn-tag" data-val="玻璃钢FRP">玻璃钢FRP</span>
             </div>
-            <!-- 颜色系统（不可更改，完整保留） -->
-            <div class="config-section open" id="sec-color">
-                <div class="section-title" data-section="sec-color">🌈 彩车颜色系统 <span class="arrow">▼</span></div>
-                <div class="section-body" id="colorTags">
-                    <span class="sub-group-label">1. 国潮节庆系</span>
-                    <span class="btn-tag color-btn selected" data-val="中国红+鎏金"><span class="color-swatch dual" style="--c1:#c41e1e;--c2:#d4a843;"></span>中国红+鎏金</span>
-                    <span class="btn-tag color-btn" data-val="朱砂红+黑金"><span class="color-swatch dual" style="--c1:#8b1a1a;--c2:#1a1a0a;"></span>朱砂红+黑金</span>
-                    <span class="btn-tag color-btn" data-val="大红+琥珀金"><span class="color-swatch dual" style="--c1:#d42020;--c2:#c89030;"></span>大红+琥珀金</span>
-                    <span class="btn-tag color-btn" data-val="紫禁城红+铜金"><span class="color-swatch dual" style="--c1:#9b1b1b;--c2:#b87333;"></span>紫禁城红+铜金</span>
-                    <span class="sub-group-label">2. 科技未来系</span>
-                    <span class="btn-tag color-btn" data-val="电光蓝+银灰"><span class="color-swatch dual" style="--c1:#1e5fbf;--c2:#b0b8c0;"></span>电光蓝+银灰</span>
-                    <span class="btn-tag color-btn" data-val="深空黑+冰蓝"><span class="color-swatch dual" style="--c1:#0a0a14;--c2:#7ec8e3;"></span>深空黑+冰蓝</span>
-                    <span class="btn-tag color-btn" data-val="赛博紫+镭射银"><span class="color-swatch dual" style="--c1:#6b2fa0;--c2:#d0d0e0;"></span>赛博紫+镭射银</span>
-                    <span class="btn-tag color-btn" data-val="机械灰+霓虹蓝"><span class="color-swatch dual" style="--c1:#5a5a5a;--c2:#00d4ff;"></span>机械灰+霓虹蓝</span>
-                    <span class="sub-group-label">3. 梦幻童话系</span>
-                    <span class="btn-tag color-btn" data-val="蒂芙尼蓝"><span class="color-swatch" style="background:#81d8d0;"></span>蒂芙尼蓝</span>
-                    <span class="btn-tag color-btn" data-val="马卡龙粉"><span class="color-swatch" style="background:#f4a9c4;"></span>马卡龙粉</span>
-                    <span class="btn-tag color-btn" data-val="奶油白"><span class="color-swatch" style="background:#fdf6e3;border:1px solid #ddd;"></span>奶油白</span>
-                    <span class="btn-tag color-btn" data-val="薰衣草紫"><span class="color-swatch" style="background:#c3a5d8;"></span>薰衣草紫</span>
-                    <span class="sub-group-label">4. 自然生态系</span>
-                    <span class="btn-tag color-btn" data-val="森林绿"><span class="color-swatch" style="background:#3a6b3a;"></span>森林绿</span>
-                    <span class="btn-tag color-btn" data-val="苔藓绿"><span class="color-swatch" style="background:#5a7247;"></span>苔藓绿</span>
-                    <span class="btn-tag color-btn" data-val="原木棕"><span class="color-swatch" style="background:#8b6914;"></span>原木棕</span>
-                    <span class="btn-tag color-btn" data-val="湖水蓝"><span class="color-swatch" style="background:#4a90a4;"></span>湖水蓝</span>
-                    <span class="sub-group-label">5. 高端商业系</span>
-                    <span class="btn-tag color-btn" data-val="黑金"><span class="color-swatch dual" style="--c1:#1a1a1a;--c2:#d4a843;"></span>黑金</span>
-                    <span class="btn-tag color-btn" data-val="香槟金"><span class="color-swatch" style="background:#d4b896;"></span>香槟金</span>
-                    <span class="btn-tag color-btn" data-val="深灰银"><span class="color-swatch dual" style="--c1:#3a3a3a;--c2:#c0c0c0;"></span>深灰银</span>
-                    <span class="btn-tag color-btn" data-val="宝石蓝"><span class="color-swatch" style="background:#0d3b66;"></span>宝石蓝</span>
-                </div>
+        </div>
+        <div class="config-section open" id="sec-color">
+            <div class="section-title" data-section="sec-color">🌈 彩车颜色系统 <span class="arrow">▼</span></div>
+            <div class="section-body" id="colorTags">
+                <span class="sub-group-label">1. 国潮节庆系</span>
+                <span class="btn-tag color-btn selected" data-val="中国红+鎏金"><span class="color-swatch dual" style="--c1:#c41e1e;--c2:#d4a843;"></span>中国红+鎏金</span>
+                <span class="btn-tag color-btn" data-val="朱砂红+黑金"><span class="color-swatch dual" style="--c1:#8b1a1a;--c2:#1a1a0a;"></span>朱砂红+黑金</span>
+                <span class="btn-tag color-btn" data-val="大红+琥珀金"><span class="color-swatch dual" style="--c1:#d42020;--c2:#c89030;"></span>大红+琥珀金</span>
+                <span class="btn-tag color-btn" data-val="紫禁城红+铜金"><span class="color-swatch dual" style="--c1:#9b1b1b;--c2:#b87333;"></span>紫禁城红+铜金</span>
+                <span class="sub-group-label">2. 科技未来系</span>
+                <span class="btn-tag color-btn" data-val="电光蓝+银灰"><span class="color-swatch dual" style="--c1:#1e5fbf;--c2:#b0b8c0;"></span>电光蓝+银灰</span>
+                <span class="btn-tag color-btn" data-val="深空黑+冰蓝"><span class="color-swatch dual" style="--c1:#0a0a14;--c2:#7ec8e3;"></span>深空黑+冰蓝</span>
+                <span class="btn-tag color-btn" data-val="赛博紫+镭射银"><span class="color-swatch dual" style="--c1:#6b2fa0;--c2:#d0d0e0;"></span>赛博紫+镭射银</span>
+                <span class="btn-tag color-btn" data-val="机械灰+霓虹蓝"><span class="color-swatch dual" style="--c1:#5a5a5a;--c2:#00d4ff;"></span>机械灰+霓虹蓝</span>
+                <span class="sub-group-label">3. 梦幻童话系</span>
+                <span class="btn-tag color-btn" data-val="蒂芙尼蓝"><span class="color-swatch" style="background:#81d8d0;"></span>蒂芙尼蓝</span>
+                <span class="btn-tag color-btn" data-val="马卡龙粉"><span class="color-swatch" style="background:#f4a9c4;"></span>马卡龙粉</span>
+                <span class="btn-tag color-btn" data-val="奶油白"><span class="color-swatch" style="background:#fdf6e3;border:1px solid #ddd;"></span>奶油白</span>
+                <span class="btn-tag color-btn" data-val="薰衣草紫"><span class="color-swatch" style="background:#c3a5d8;"></span>薰衣草紫</span>
+                <span class="sub-group-label">4. 自然生态系</span>
+                <span class="btn-tag color-btn" data-val="森林绿"><span class="color-swatch" style="background:#3a6b3a;"></span>森林绿</span>
+                <span class="btn-tag color-btn" data-val="苔藓绿"><span class="color-swatch" style="background:#5a7247;"></span>苔藓绿</span>
+                <span class="btn-tag color-btn" data-val="原木棕"><span class="color-swatch" style="background:#8b6914;"></span>原木棕</span>
+                <span class="btn-tag color-btn" data-val="湖水蓝"><span class="color-swatch" style="background:#4a90a4;"></span>湖水蓝</span>
+                <span class="sub-group-label">5. 高端商业系</span>
+                <span class="btn-tag color-btn" data-val="黑金"><span class="color-swatch dual" style="--c1:#1a1a1a;--c2:#d4a843;"></span>黑金</span>
+                <span class="btn-tag color-btn" data-val="香槟金"><span class="color-swatch" style="background:#d4b896;"></span>香槟金</span>
+                <span class="btn-tag color-btn" data-val="深灰银"><span class="color-swatch dual" style="--c1:#3a3a3a;--c2:#c0c0c0;"></span>深灰银</span>
+                <span class="btn-tag color-btn" data-val="宝石蓝"><span class="color-swatch" style="background:#0d3b66;"></span>宝石蓝</span>
             </div>
-            <!-- 工艺系统 -->
-            <div class="config-section" id="sec-craft">
-                <div class="section-title" data-section="sec-craft">🔨 彩车工艺系统 <span class="arrow">▼</span></div>
-                <div class="section-body" id="craftTags">
-                    <span class="sub-group-label">金属工艺</span>
-                    <span class="btn-tag" data-val="拉丝">拉丝</span>
-                    <span class="btn-tag" data-val="镜面">镜面</span>
-                    <span class="btn-tag" data-val="电镀">电镀</span>
-                    <span class="btn-tag" data-val="钛金">钛金</span>
-                    <span class="btn-tag" data-val="烤漆">烤漆</span>
-                    <span class="btn-tag" data-val="氟碳喷涂">氟碳喷涂</span>
-                    <span class="sub-group-label">木作工艺</span>
-                    <span class="btn-tag" data-val="木纹贴皮">木纹贴皮</span>
-                    <span class="btn-tag" data-val="开放漆">开放漆</span>
-                    <span class="btn-tag" data-val="哑光漆">哑光漆</span>
-                    <span class="btn-tag" data-val="做旧工艺">做旧工艺</span>
-                    <span class="sub-group-label">亚克力工艺</span>
-                    <span class="btn-tag selected" data-val="UV打印">UV打印</span>
-                    <span class="btn-tag" data-val="激光雕刻">激光雕刻</span>
-                    <span class="btn-tag" data-val="导光雕刻">导光雕刻</span>
-                    <span class="btn-tag" data-val="热弯">热弯</span>
-                    <span class="btn-tag" data-val="无缝拼接">无缝拼接</span>
-                    <span class="sub-group-label">泡沫雕塑工艺</span>
-                    <span class="btn-tag" data-val="手工雕刻">手工雕刻</span>
-                    <span class="btn-tag" data-val="CNC雕刻">CNC雕刻</span>
-                    <span class="btn-tag" data-val="喷砂">喷砂</span>
-                    <span class="btn-tag" data-val="仿铜">仿铜</span>
-                    <span class="btn-tag" data-val="仿石">仿石</span>
-                    <span class="btn-tag" data-val="仿木纹">仿木纹</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-craft">
+            <div class="section-title" data-section="sec-craft">🔨 彩车工艺系统 <span class="arrow">▼</span></div>
+            <div class="section-body" id="craftTags">
+                <span class="sub-group-label">金属工艺</span>
+                <span class="btn-tag" data-val="拉丝">拉丝</span>
+                <span class="btn-tag" data-val="镜面">镜面</span>
+                <span class="btn-tag" data-val="电镀">电镀</span>
+                <span class="btn-tag" data-val="钛金">钛金</span>
+                <span class="btn-tag" data-val="烤漆">烤漆</span>
+                <span class="btn-tag" data-val="氟碳喷涂">氟碳喷涂</span>
+                <span class="sub-group-label">木作工艺</span>
+                <span class="btn-tag" data-val="木纹贴皮">木纹贴皮</span>
+                <span class="btn-tag" data-val="开放漆">开放漆</span>
+                <span class="btn-tag" data-val="哑光漆">哑光漆</span>
+                <span class="btn-tag" data-val="做旧工艺">做旧工艺</span>
+                <span class="sub-group-label">亚克力工艺</span>
+                <span class="btn-tag selected" data-val="UV打印">UV打印</span>
+                <span class="btn-tag" data-val="激光雕刻">激光雕刻</span>
+                <span class="btn-tag" data-val="导光雕刻">导光雕刻</span>
+                <span class="btn-tag" data-val="热弯">热弯</span>
+                <span class="btn-tag" data-val="无缝拼接">无缝拼接</span>
+                <span class="sub-group-label">泡沫雕塑工艺</span>
+                <span class="btn-tag" data-val="手工雕刻">手工雕刻</span>
+                <span class="btn-tag" data-val="CNC雕刻">CNC雕刻</span>
+                <span class="btn-tag" data-val="喷砂">喷砂</span>
+                <span class="btn-tag" data-val="仿铜">仿铜</span>
+                <span class="btn-tag" data-val="仿石">仿石</span>
+                <span class="btn-tag" data-val="仿木纹">仿木纹</span>
             </div>
-            <!-- 灯光工艺 -->
-            <div class="config-section" id="sec-light">
-                <div class="section-title" data-section="sec-light">💡 灯光工艺 <span class="arrow">▼</span></div>
-                <div class="section-body" id="lightTags">
-                    <span class="sub-group-label">基础灯光</span>
-                    <span class="btn-tag selected" data-val="LED灯带">LED灯带</span>
-                    <span class="btn-tag" data-val="投光灯">投光灯</span>
-                    <span class="btn-tag" data-val="点光源">点光源</span>
-                    <span class="btn-tag" data-val="洗墙灯">洗墙灯</span>
-                    <span class="sub-group-label">高级灯光</span>
-                    <span class="btn-tag" data-val="DMX灯控">DMX灯控</span>
-                    <span class="btn-tag" data-val="音乐联动">音乐联动</span>
-                    <span class="btn-tag" data-val="呼吸灯">呼吸灯</span>
-                    <span class="btn-tag" data-val="流水灯">流水灯</span>
-                    <span class="btn-tag" data-val="追光系统">追光系统</span>
-                    <span class="sub-group-label">科技灯光</span>
-                    <span class="btn-tag" data-val="全息投影">全息投影</span>
-                    <span class="btn-tag" data-val="激光矩阵">激光矩阵</span>
-                    <span class="btn-tag" data-val="裸眼3D">裸眼3D</span>
-                    <span class="btn-tag" data-val="互动感应灯光">互动感应灯光</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-light">
+            <div class="section-title" data-section="sec-light">💡 灯光工艺 <span class="arrow">▼</span></div>
+            <div class="section-body" id="lightTags">
+                <span class="sub-group-label">基础灯光</span>
+                <span class="btn-tag selected" data-val="LED灯带">LED灯带</span>
+                <span class="btn-tag" data-val="投光灯">投光灯</span>
+                <span class="btn-tag" data-val="点光源">点光源</span>
+                <span class="btn-tag" data-val="洗墙灯">洗墙灯</span>
+                <span class="sub-group-label">高级灯光</span>
+                <span class="btn-tag" data-val="DMX灯控">DMX灯控</span>
+                <span class="btn-tag" data-val="音乐联动">音乐联动</span>
+                <span class="btn-tag" data-val="呼吸灯">呼吸灯</span>
+                <span class="btn-tag" data-val="流水灯">流水灯</span>
+                <span class="btn-tag" data-val="追光系统">追光系统</span>
+                <span class="sub-group-label">科技灯光</span>
+                <span class="btn-tag" data-val="全息投影">全息投影</span>
+                <span class="btn-tag" data-val="激光矩阵">激光矩阵</span>
+                <span class="btn-tag" data-val="裸眼3D">裸眼3D</span>
+                <span class="btn-tag" data-val="互动感应灯光">互动感应灯光</span>
             </div>
-            <!-- 动态机械系统 -->
-            <div class="config-section" id="sec-mecha">
-                <div class="section-title" data-section="sec-mecha">⚙️ 动态机械系统（高级彩车核心） <span class="arrow">▼</span></div>
-                <div class="section-body" id="mechaTags">
-                    <span class="sub-group-label">动态装置</span>
-                    <span class="btn-tag" data-val="旋转结构">旋转结构</span>
-                    <span class="btn-tag" data-val="升降平台">升降平台</span>
-                    <span class="btn-tag" data-val="翅膀展开">翅膀展开</span>
-                    <span class="btn-tag" data-val="机械手臂">机械手臂</span>
-                    <span class="btn-tag" data-val="翻页装置">翻页装置</span>
-                    <span class="sub-group-label">气动系统</span>
-                    <span class="btn-tag" data-val="气模充气">气模充气</span>
-                    <span class="btn-tag" data-val="气动开合">气动开合</span>
-                    <span class="btn-tag" data-val="动态气囊">动态气囊</span>
-                    <span class="sub-group-label">电控系统</span>
-                    <span class="btn-tag" data-val="PLC控制">PLC控制</span>
-                    <span class="btn-tag" data-val="DMX控制">DMX控制</span>
-                    <span class="btn-tag" data-val="无线遥控">无线遥控</span>
-                    <span class="btn-tag" data-val="AI灯光联动">AI灯光联动</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-mecha">
+            <div class="section-title" data-section="sec-mecha">⚙️ 动态机械系统（高级彩车核心） <span class="arrow">▼</span></div>
+            <div class="section-body" id="mechaTags">
+                <span class="sub-group-label">动态装置</span>
+                <span class="btn-tag" data-val="旋转结构">旋转结构</span>
+                <span class="btn-tag" data-val="升降平台">升降平台</span>
+                <span class="btn-tag" data-val="翅膀展开">翅膀展开</span>
+                <span class="btn-tag" data-val="机械手臂">机械手臂</span>
+                <span class="btn-tag" data-val="翻页装置">翻页装置</span>
+                <span class="sub-group-label">气动系统</span>
+                <span class="btn-tag" data-val="气模充气">气模充气</span>
+                <span class="btn-tag" data-val="气动开合">气动开合</span>
+                <span class="btn-tag" data-val="动态气囊">动态气囊</span>
+                <span class="sub-group-label">电控系统</span>
+                <span class="btn-tag" data-val="PLC控制">PLC控制</span>
+                <span class="btn-tag" data-val="DMX控制">DMX控制</span>
+                <span class="btn-tag" data-val="无线遥控">无线遥控</span>
+                <span class="btn-tag" data-val="AI灯光联动">AI灯光联动</span>
             </div>
-            <!-- 风格分类 -->
-            <div class="config-section open" id="sec-style">
-                <div class="section-title" data-section="sec-style">🎭 彩车风格分类 <span class="arrow">▼</span></div>
-                <div class="section-body" id="styleTags">
-                    <span class="btn-tag selected" data-val="国潮风">国潮风</span>
-                    <span class="btn-tag" data-val="新中式">新中式</span>
-                    <span class="btn-tag" data-val="赛博朋克">赛博朋克</span>
-                    <span class="btn-tag" data-val="蒸汽朋克">蒸汽朋克</span>
-                    <span class="btn-tag" data-val="未来科技">未来科技</span>
-                    <span class="btn-tag" data-val="卡通IP">卡通IP</span>
-                    <span class="btn-tag" data-val="童话梦幻">童话梦幻</span>
-                    <span class="btn-tag" data-val="机械工业">机械工业</span>
-                    <span class="btn-tag" data-val="艺术装置">艺术装置</span>
-                    <span class="btn-tag" data-val="花艺森系">花艺森系</span>
-                    <span class="btn-tag" data-val="欧式宫廷">欧式宫廷</span>
-                    <span class="btn-tag" data-val="神话玄幻">神话玄幻</span>
-                    <span class="btn-tag" data-val="国风仙侠">国风仙侠</span>
-                    <span class="btn-tag" data-val="海洋主题">海洋主题</span>
-                    <span class="btn-tag" data-val="宇宙星际">宇宙星际</span>
-                    <span class="btn-tag" data-val="AI数字生命">AI数字生命</span>
-                    <span class="btn-tag" data-val="游戏电竞">游戏电竞</span>
-                    <span class="btn-tag" data-val="潮玩风">潮玩风</span>
-                    <span class="btn-tag" data-val="霓虹夜游风">霓虹夜游风</span>
-                </div>
+        </div>
+        <div class="config-section open" id="sec-style">
+            <div class="section-title" data-section="sec-style">🎭 彩车风格分类 <span class="arrow">▼</span></div>
+            <div class="section-body" id="styleTags">
+                <span class="btn-tag selected" data-val="国潮风">国潮风</span>
+                <span class="btn-tag" data-val="新中式">新中式</span>
+                <span class="btn-tag" data-val="赛博朋克">赛博朋克</span>
+                <span class="btn-tag" data-val="蒸汽朋克">蒸汽朋克</span>
+                <span class="btn-tag" data-val="未来科技">未来科技</span>
+                <span class="btn-tag" data-val="卡通IP">卡通IP</span>
+                <span class="btn-tag" data-val="童话梦幻">童话梦幻</span>
+                <span class="btn-tag" data-val="机械工业">机械工业</span>
+                <span class="btn-tag" data-val="艺术装置">艺术装置</span>
+                <span class="btn-tag" data-val="花艺森系">花艺森系</span>
+                <span class="btn-tag" data-val="欧式宫廷">欧式宫廷</span>
+                <span class="btn-tag" data-val="神话玄幻">神话玄幻</span>
+                <span class="btn-tag" data-val="国风仙侠">国风仙侠</span>
+                <span class="btn-tag" data-val="海洋主题">海洋主题</span>
+                <span class="btn-tag" data-val="宇宙星际">宇宙星际</span>
+                <span class="btn-tag" data-val="AI数字生命">AI数字生命</span>
+                <span class="btn-tag" data-val="游戏电竞">游戏电竞</span>
+                <span class="btn-tag" data-val="潮玩风">潮玩风</span>
+                <span class="btn-tag" data-val="霓虹夜游风">霓虹夜游风</span>
             </div>
-            <!-- 高级视觉系统 -->
-            <div class="config-section" id="sec-visual">
-                <div class="section-title" data-section="sec-visual">✨ 彩车高级视觉系统（真正拉开差距） <span class="arrow">▼</span></div>
-                <div class="section-body" id="visualTags">
-                    <span class="btn-tag" data-val="无">无</span>
-                    <span class="btn-tag" data-val="裸眼3D结构">1.裸眼3D结构</span>
-                    <span class="btn-tag" data-val="AI数字屏幕">2.AI数字屏幕</span>
-                    <span class="btn-tag" data-val="动态机械雕塑">3.动态机械雕塑</span>
-                    <span class="btn-tag" data-val="雾森系统">4.雾森系统</span>
-                    <span class="btn-tag" data-val="火焰特效">5.火焰特效</span>
-                    <span class="btn-tag" data-val="水幕投影">6.水幕投影</span>
-                    <span class="btn-tag" data-val="全息人物">7.全息人物</span>
-                    <span class="btn-tag" data-val="巨型发光IP">8.巨型发光IP</span>
-                    <span class="btn-tag" data-val="互动感应装置">9.互动感应装置</span>
-                    <span class="btn-tag" data-val="AR扫码互动">10.AR扫码互动</span>
-                </div>
+        </div>
+        <div class="config-section" id="sec-visual">
+            <div class="section-title" data-section="sec-visual">✨ 彩车高级视觉系统（真正拉开差距） <span class="arrow">▼</span></div>
+            <div class="section-body" id="visualTags">
+                <span class="btn-tag" data-val="无">无</span>
+                <span class="btn-tag" data-val="裸眼3D结构">1.裸眼3D结构</span>
+                <span class="btn-tag" data-val="AI数字屏幕">2.AI数字屏幕</span>
+                <span class="btn-tag" data-val="动态机械雕塑">3.动态机械雕塑</span>
+                <span class="btn-tag" data-val="雾森系统">4.雾森系统</span>
+                <span class="btn-tag" data-val="火焰特效">5.火焰特效</span>
+                <span class="btn-tag" data-val="水幕投影">6.水幕投影</span>
+                <span class="btn-tag" data-val="全息人物">7.全息人物</span>
+                <span class="btn-tag" data-val="巨型发光IP">8.巨型发光IP</span>
+                <span class="btn-tag" data-val="互动感应装置">9.互动感应装置</span>
+                <span class="btn-tag" data-val="AR扫码互动">10.AR扫码互动</span>
             </div>
-            <button class="btn-generate-main" id="btnGenerateMain">⚡ 生成20组完整方案</button>
-        </aside>
+        </div>
+        <button class="btn-generate-main" id="btnGenerateMain">⚡ 生成20组完整方案</button>
+    </aside>
 
-        <!-- ==================== RIGHT RESULT PANEL ==================== -->
-        <main class="result-panel" id="resultPanel">
-            <div class="result-header">
-                <h1>彩车设计大师 V3.0</h1>
-                <p class="sub-info">20组 · 3×3矩阵 · 3D效果图 / 平面插画 / 矢量线稿 · 一键出图</p>
+    <main class="result-panel" id="resultPanel">
+        <div class="result-header">
+            <h1>彩车设计大师 V3.0</h1>
+            <p class="sub-info">20组 · 3×3矩阵 · 3D效果图 / 平面插画 / 矢量线稿 · 一键出图</p>
+        </div>
+        <div class="stats-row">
+            <span>已生成 <span class="stat-num" id="statCount">0</span> 组方案</span><span class="sep"></span>
+            <span>共 <span class="stat-num" id="statCellCount">0</span> 个视图单元</span><span class="sep"></span>
+            <span>覆盖 9 种视角×风格组合</span>
+        </div>
+        <div id="resultsContainer">
+            <div class="empty-state" id="emptyState">
+                <span class="big-icon">🎪</span>
+                <p>在左侧配置面板设定主题与参数</p>
+                <p>点击 <strong>「生成20组完整方案」</strong> 开始设计</p>
             </div>
-            <div class="stats-row">
-                <span>已生成 <span class="stat-num" id="statCount">0</span> 组方案</span><span class="sep"></span>
-                <span>共 <span class="stat-num" id="statCellCount">0</span> 个视图单元</span><span class="sep"></span>
-                <span>覆盖 9 种视角×风格组合</span>
-            </div>
-            <div id="resultsContainer">
-                <div class="empty-state" id="emptyState">
-                    <span class="big-icon">🎪</span>
-                    <p>在左侧配置面板设定主题与参数</p>
-                    <p>点击 <strong>「生成20组完整方案」</strong> 开始设计</p>
-                </div>
-            </div>
-        </main>
-    </div>
-    <div class="toast" id="toast"></div>
+        </div>
+    </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+    (function() {
+        const themeInput = document.getElementById('themeInput');
+        const subtitleInput = document.getElementById('subtitleInput');
+        const btnGenerate = document.getElementById('btnGenerateMain');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const statCount = document.getElementById('statCount');
+        const statCellCount = document.getElementById('statCellCount');
+        const toast = document.getElementById('toast');
+        let toastTimer;
 
-    <script>
-        (function() {
-            const themeInput = document.getElementById('themeInput');
-            const subtitleInput = document.getElementById('subtitleInput');
-            const btnGenerate = document.getElementById('btnGenerateMain');
-            const resultsContainer = document.getElementById('resultsContainer');
-            const emptyState = document.getElementById('emptyState');
-            const statCount = document.getElementById('statCount');
-            const statCellCount = document.getElementById('statCellCount');
-            const toast = document.getElementById('toast');
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
 
-            let toastTimer;
-
-            function showToast(msg) {
-                toast.textContent = msg;
-                toast.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        function copyText(text, element) {
+            if (!text) return;
+            // 优先使用 Clipboard API
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('✅ 提示词已复制到剪贴板');
+                }).catch(() => {
+                    fallbackSelectText(element);
+                });
+            } else {
+                fallbackSelectText(element);
             }
+        }
 
-            // Accordion
-            document.getElementById('configPanel').addEventListener('click', function(e) {
-                const title = e.target.closest('.section-title');
-                if (title) {
-                    const sectionId = title.dataset.section;
-                    const section = document.getElementById(sectionId);
-                    if (section) section.classList.toggle('open');
-                }
-            });
+        function fallbackSelectText(element) {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            showToast('📋 已选中提示词，请按 Ctrl+C 复制');
+        }
 
-            // Single-select per group
-            const tagGroupIds = [
-                'typeTags', 'sizeTags', 'chassisTags', 'frameTags', 'materialTags',
-                'colorTags', 'craftTags', 'lightTags', 'mechaTags', 'styleTags', 'visualTags'
-            ];
-
-            tagGroupIds.forEach(gid => {
-                const container = document.getElementById(gid);
-                if (!container) return;
-                container.addEventListener('click', function(e) {
-                    const tag = e.target.closest('.btn-tag');
-                    if (!tag) return;
-                    container.querySelectorAll('.btn-tag').forEach(t => t.classList.remove(
-                        'selected'));
+        document.getElementById('configPanel').addEventListener('click', function(e) {
+            const title = e.target.closest('.section-title');
+            if (title) {
+                const sec = document.getElementById(title.dataset.section);
+                if (sec) sec.classList.toggle('open');
+                return;
+            }
+            const typeCard = e.target.closest('.btn-type-card');
+            if (typeCard) {
+                document.querySelectorAll('#typeTags .btn-type-card').forEach(c => c.classList.remove('selected'));
+                typeCard.classList.add('selected');
+                return;
+            }
+            const tag = e.target.closest('.btn-tag');
+            if (tag) {
+                const group = tag.closest('.section-body');
+                if (group && group.querySelectorAll('.btn-tag').length > 0) {
+                    group.querySelectorAll('.btn-tag').forEach(t => t.classList.remove('selected'));
                     tag.classList.add('selected');
+                }
+            }
+        });
+
+        function getSelectedType() {
+            const sel = document.querySelector('#typeTags .btn-type-card.selected');
+            return sel ? sel.dataset.val : '';
+        }
+        function getSelectedTag(groupId) {
+            const container = document.getElementById(groupId);
+            if (!container) return '';
+            const sel = container.querySelector('.btn-tag.selected');
+            return sel ? sel.dataset.val : '';
+        }
+
+        function getAllConfig() {
+            return {
+                theme: themeInput.value.trim(),
+                subtitle: subtitleInput.value.trim(),
+                type: getSelectedType(),
+                size: getSelectedTag('sizeTags'),
+                chassis: getSelectedTag('chassisTags'),
+                frame: getSelectedTag('frameTags'),
+                material: getSelectedTag('materialTags'),
+                color: getSelectedTag('colorTags'),
+                craft: getSelectedTag('craftTags'),
+                light: getSelectedTag('lightTags'),
+                mecha: getSelectedTag('mechaTags'),
+                style: getSelectedTag('styleTags'),
+                visual: getSelectedTag('visualTags'),
+            };
+        }
+
+        function generateVariants(config) {
+            const base = config.theme || '彩车';
+            const sub = config.subtitle;
+            const suffixes = ['经典版','现代版','国风典藏版','极简主义版','鎏金奢华版','科技融合版','生态自然版','民俗风情版','未来概念版','水墨印象版','霓虹光影版','浮雕重工版','丝绸飘逸版','火焰动感版','水晶剔透版','青铜古韵版','星辰梦幻版','锦绣繁花版','雷霆力量版','祥瑞纳福版'];
+            const structures = ['主造型居中偏后·重心稳定·XYZ三轴延展','前部低矮后部高耸·视觉递进·侧翼展开','左右对称展开·翼展宽阔·顶部高耸','中心高耸四周环绕·层次丰富·全车包裹','前突后稳·动态前冲感·分段式模块化','前低后高阶梯式·稳重庄严·五面呼应','中央隆起四周下垂·聚拢感强·流线一体','前后均衡对称·经典布局·多层级叠加','前部展开后部收拢·速度感·错落有致','全对称放射状·仪式感强·黄金分割焦点','前部尖锐后部圆润·对比感·非对称现代','顶部平缓侧面陡峭·稳定感·全车包裹式','多层级叠加·丰富层次·模块化拆装','流线型一体造型·现代简约·XYZ全延展','错落有致的高低组合·节奏感·五面完整','前部主造型后部辅助·递进层次分明','全车包裹式造型·整体感强·重心后移','分段式结构·模块化设计·便于运输','中央隆起四周渐变·聚拢视觉焦点','前低后高阶梯递进·侧翼展开如翅膀'];
+            const variants = [];
+            for (let i = 0; i < 20; i++) {
+                variants.push({
+                    index: i + 1,
+                    name: sub ? `${base}·${suffixes[i]}【${sub}】` : `${base}·${suffixes[i]}`,
+                    structure: structures[i],
+                    config
                 });
-            });
-
-            function getSelected(groupId) {
-                const container = document.getElementById(groupId);
-                if (!container) return '';
-                const sel = container.querySelector('.btn-tag.selected');
-                return sel ? sel.dataset.val : '';
             }
+            return variants;
+        }
 
-            function getAllConfig() {
-                return {
-                    theme: themeInput.value.trim(),
-                    subtitle: subtitleInput.value.trim(),
-                    type: getSelected('typeTags'),
-                    size: getSelected('sizeTags'),
-                    chassis: getSelected('chassisTags'),
-                    frame: getSelected('frameTags'),
-                    material: getSelected('materialTags'),
-                    color: getSelected('colorTags'),
-                    craft: getSelected('craftTags'),
-                    light: getSelected('lightTags'),
-                    mecha: getSelected('mechaTags'),
-                    style: getSelected('styleTags'),
-                    visual: getSelected('visualTags'),
-                };
-            }
+        function buildPrompt(variant, rowType, viewType) {
+            const cfg = variant.config;
+            const viewMap = { front:{cn:'前视图/主视图',desc:'正面展示'}, side:{cn:'侧视图',desc:'侧面轮廓展示'}, angle45:{cn:'45度俯视图',desc:'展示正面和侧面'} };
+            const v = viewMap[viewType];
+            const parts = [];
+            if(cfg.type) parts.push(cfg.type);
+            if(cfg.size) parts.push(cfg.size);
+            if(cfg.chassis) parts.push(cfg.chassis);
+            if(cfg.frame) parts.push(cfg.frame+'骨架');
+            if(cfg.material) parts.push(cfg.material);
+            if(cfg.craft && cfg.craft!=='无') parts.push(cfg.craft+'工艺');
+            if(cfg.color) parts.push(cfg.color);
+            if(cfg.light) parts.push(cfg.light);
+            if(cfg.style) parts.push(cfg.style+'风格');
+            if(cfg.mecha && cfg.mecha!=='无动态' && cfg.mecha!=='无') parts.push(cfg.mecha);
+            if(cfg.visual && cfg.visual!=='无') parts.push(cfg.visual);
+            const info = parts.join('，');
+            if(rowType==='3d') return `3D渲染，C4D风格，OC渲染器，真实材质，卡车彩车，${variant.name}，${v.cn}，${v.desc}，${info}，高清，细节丰富，8K分辨率，施工级精度`;
+            if(rowType==='flat') return `平面插画，扁平矢量风格，色块分明，卡车彩车，${variant.name}，${v.cn}，${v.desc}，${cfg.color||'红金配色'}，鲜艳色彩，干净线条，海报风格，大胆色块构图`;
+            return `黑白线稿，矢量风格，轮廓清晰，无填充，无阴影，卡车彩车，${variant.name}，${v.cn}，${v.desc}，简洁线条，结构展示，施工图标准，标注拼接位`;
+        }
 
-            function generateVariants(config) {
-                const baseTheme = config.theme || '彩车';
-                const subtitle = config.subtitle;
-                const variants = [];
-                const suffixes = [
-                    '经典版', '现代版', '国风典藏版', '极简主义版', '鎏金奢华版',
-                    '科技融合版', '生态自然版', '民俗风情版', '未来概念版', '水墨印象版',
-                    '霓虹光影版', '浮雕重工版', '丝绸飘逸版', '火焰动感版', '水晶剔透版',
-                    '青铜古韵版', '星辰梦幻版', '锦绣繁花版', '雷霆力量版', '祥瑞纳福版'
-                ];
-                const structures = [
-                    '主造型居中偏后·重心稳定·XYZ三轴延展',
-                    '前部低矮后部高耸·视觉递进·侧翼展开',
-                    '左右对称展开·翼展宽阔·顶部高耸',
-                    '中心高耸四周环绕·层次丰富·全车包裹',
-                    '前突后稳·动态前冲感·分段式模块化',
-                    '前低后高阶梯式·稳重庄严·五面呼应',
-                    '中央隆起四周下垂·聚拢感强·流线一体',
-                    '前后均衡对称·经典布局·多层级叠加',
-                    '前部展开后部收拢·速度感·错落有致',
-                    '全对称放射状·仪式感强·黄金分割焦点',
-                    '前部尖锐后部圆润·对比感·非对称现代',
-                    '顶部平缓侧面陡峭·稳定感·全车包裹式',
-                    '多层级叠加·丰富层次·模块化拆装',
-                    '流线型一体造型·现代简约·XYZ全延展',
-                    '错落有致的高低组合·节奏感·五面完整',
-                    '前部主造型后部辅助·递进层次分明',
-                    '全车包裹式造型·整体感强·重心后移',
-                    '分段式结构·模块化设计·便于运输',
-                    '中央隆起四周渐变·聚拢视觉焦点',
-                    '前低后高阶梯递进·侧翼展开如翅膀',
-                ];
-                for (let i = 0; i < 20; i++) {
-                    const fullName = subtitle ?
-                        `${baseTheme}·${suffixes[i]}【${subtitle}】` :
-                        `${baseTheme}·${suffixes[i]}`;
-                    variants.push({
-                        index: i + 1,
-                        name: fullName,
-                        structure: structures[i],
-                        config: config,
-                    });
-                }
-                return variants;
-            }
+        function getMockIcon(row,view,idx){ const a=row==='3d'?['🚛','🎪','🏰','🐉','🚀','🦁','🌿','💎','🎭','🏆']:row==='flat'?['🎨','📐','🏮','🐲','✨','🦅','🌊','💠','🎯','🏗️']:['📏','✏️','📐','🔧','⚙️','📋','🖊️','📎','🔩','🗂️']; return a[(idx-1)%a.length]; }
+        function getMockClass(r){ return r==='3d'?'mock-3d':r==='flat'?'mock-flat':'mock-line'; }
+        function getTagClass(r){ return r==='3d'?'tag-3d':r==='flat'?'tag-flat':'tag-line'; }
+        function getRowClass(r){ return r==='3d'?'row-3d':r==='flat'?'row-flat':'row-line'; }
+        function getRowLabel(r){ return r==='3d'?'3D效果图':r==='flat'?'平面插画':'矢量线稿'; }
+        function getViewLabel(v){ return v==='front'?'前视图':v==='side'?'侧视图':'45°俯视'; }
+        const masterComments = [
+            '这组结构出图率极高，PVC层叠位在侧视图线稿里标得清清楚楚，施工队一看就懂。','这个45度视角把体量感拉满了，龙鳞用3mm PVC板层叠雕刻，拼接位在线稿里标好了。',
+            '注意这组的重心分布——主造型后移了两米，卡车转弯稳定性没问题。','亚克力导光板的折射角度在侧视图里能看到，灯光师傅直接按这个走线。',
+            '这组泡沫雕刻的主体只有80公斤，吊装方便，但视觉体量感有3吨的效果。','金属骨架藏在里面，前视图线稿标了焊接节点，结构工程师可以直接审图。',
+            '丝绸裱糊区域在内透光时特别出效果，侧视图能看到光晕扩散范围。','这组左右对称展开的造型，45度俯视图最能体现层次，宣传部门直接出片。',
+            'PVC镂空图案在夜间内透光时，轮廓清晰度比实心板高3倍，这组专门优化了。','前部低矮后部高耸的递进结构，侧视图把节奏感拉满了，客户一看就点头。',
+            '这组的色彩搭配参考了敦煌壁画，平面插画里的色块分割干净利落。','45度动态视角把正面和侧面的呼应关系全展示出来了，评审会上一次性过。',
+            '线稿图里每根线条都有结构意义，不是装饰线，是真实的拼接缝和骨架线。','这组的LED灯带走向在三个视图里完全一致，灯光师傅不需要二次确认。',
+            '高密度泡沫雕刻的精度能达到2mm，这组造型的层叠效果就是靠这个实现的。','亚克力透明翅膀在侧视图里能看到支撑结构，既美又稳，不会晃。',
+            '色丁布裱糊的接缝全部藏在造型转折处，三个视图都看不到缝，完美。','这组用了模块化设计，卡车底盘上的每个造型单元都可以独立拆装运输。',
+            '射灯焦点打在主体造型的黄金分割点上，45度视图里能看到光斑位置。','全车造型在XYZ三轴都有延展，五个面的视觉呼应完整，没有一个面是敷衍的。'
+        ];
 
-            function buildPrompt(variant, rowType, viewType) {
-                const cfg = variant.config;
-                const viewMap = {
-                    'front': { cn: '前视图/主视图', desc: '正面展示' },
-                    'side': { cn: '侧视图', desc: '侧面轮廓展示' },
-                    'angle45': { cn: '45度俯视图', desc: '展示正面和侧面' },
-                };
-                const view = viewMap[viewType];
-                const parts = [];
-                if (cfg.type) parts.push(cfg.type);
-                if (cfg.size) parts.push(cfg.size);
-                if (cfg.chassis) parts.push(cfg.chassis);
-                if (cfg.frame) parts.push(cfg.frame + '骨架');
-                if (cfg.material) parts.push(cfg.material);
-                if (cfg.craft && cfg.craft !== '无') parts.push(cfg.craft + '工艺');
-                if (cfg.color) parts.push(cfg.color);
-                if (cfg.light) parts.push(cfg.light);
-                if (cfg.style) parts.push(cfg.style + '风格');
-                if (cfg.mecha && cfg.mecha !== '无动态' && cfg.mecha !== '无') parts.push(cfg.mecha);
-                if (cfg.visual && cfg.visual !== '无') parts.push(cfg.visual);
-                const extraInfo = parts.join('，');
-                if (rowType === '3d') {
-                    return `3D渲染，C4D风格，OC渲染器，真实材质，卡车彩车，${variant.name}，${view.cn}，${view.desc}，${extraInfo}，高清，细节丰富，8K分辨率，施工级精度`;
-                } else if (rowType === 'flat') {
-                    return `平面插画，扁平矢量风格，色块分明，卡车彩车，${variant.name}，${view.cn}，${view.desc}，${cfg.color||'红金配色'}，鲜艳色彩，干净线条，海报风格，大胆色块构图`;
-                } else {
-                    return `黑白线稿，矢量风格，轮廓清晰，无填充，无阴影，卡车彩车，${variant.name}，${view.cn}，${view.desc}，简洁线条，结构展示，施工图标准，标注拼接位`;
-                }
-            }
-
-            function getMockIcon(rowType, viewType, idx) {
-                const icons3d = ['🚛', '🎪', '🏰', '🐉', '🚀', '🦁', '🌿', '💎', '🎭', '🏆'];
-                const iconsFlat = ['🎨', '📐', '🏮', '🐲', '✨', '🦅', '🌊', '💠', '🎯', '🏗️'];
-                const iconsLine = ['📏', '✏️', '📐', '🔧', '⚙️', '📋', '🖊️', '📎', '🔩', '🗂️'];
-                const arr = rowType === '3d' ? icons3d : rowType === 'flat' ? iconsFlat : iconsLine;
-                return arr[(idx - 1) % arr.length];
-            }
-
-            function getMockClass(rowType) {
-                if (rowType === '3d') return 'mock-3d';
-                if (rowType === 'flat') return 'mock-flat';
-                return 'mock-line';
-            }
-
-            function getTagClass(rowType) {
-                if (rowType === '3d') return 'tag-3d';
-                if (rowType === 'flat') return 'tag-flat';
-                return 'tag-line';
-            }
-
-            function getRowClass(rowType) {
-                if (rowType === '3d') return 'row-3d';
-                if (rowType === 'flat') return 'row-flat';
-                return 'row-line';
-            }
-
-            function getRowLabel(rowType) {
-                if (rowType === '3d') return '3D效果图';
-                if (rowType === 'flat') return '平面插画';
-                return '矢量线稿';
-            }
-
-            function getViewLabel(viewType) {
-                if (viewType === 'front') return '前视图';
-                if (viewType === 'side') return '侧视图';
-                if (viewType === 'angle45') return '45°俯视';
-                return '';
-            }
-
-            const masterComments = [
-                '这组结构出图率极高，PVC层叠位在侧视图线稿里标得清清楚楚，施工队一看就懂。',
-                '这个45度视角把体量感拉满了，龙鳞用3mm PVC板层叠雕刻，拼接位在线稿里标好了。',
-                '注意这组的重心分布——主造型后移了两米，卡车转弯稳定性没问题。',
-                '亚克力导光板的折射角度在侧视图里能看到，灯光师傅直接按这个走线。',
-                '这组泡沫雕刻的主体只有80公斤，吊装方便，但视觉体量感有3吨的效果。',
-                '金属骨架藏在里面，前视图线稿标了焊接节点，结构工程师可以直接审图。',
-                '丝绸裱糊区域在内透光时特别出效果，侧视图能看到光晕扩散范围。',
-                '这组左右对称展开的造型，45度俯视图最能体现层次，宣传部门直接出片。',
-                'PVC镂空图案在夜间内透光时，轮廓清晰度比实心板高3倍，这组专门优化了。',
-                '前部低矮后部高耸的递进结构，侧视图把节奏感拉满了，客户一看就点头。',
-                '这组的色彩搭配参考了敦煌壁画，平面插画里的色块分割干净利落。',
-                '45度动态视角把正面和侧面的呼应关系全展示出来了，评审会上一次性过。',
-                '线稿图里每根线条都有结构意义，不是装饰线，是真实的拼接缝和骨架线。',
-                '这组的LED灯带走向在三个视图里完全一致，灯光师傅不需要二次确认。',
-                '高密度泡沫雕刻的精度能达到2mm，这组造型的层叠效果就是靠这个实现的。',
-                '亚克力透明翅膀在侧视图里能看到支撑结构，既美又稳，不会晃。',
-                '色丁布裱糊的接缝全部藏在造型转折处，三个视图都看不到缝，完美。',
-                '这组用了模块化设计，卡车底盘上的每个造型单元都可以独立拆装运输。',
-                '射灯焦点打在主体造型的黄金分割点上，45度视图里能看到光斑位置。',
-                '全车造型在XYZ三轴都有延展，五个面的视觉呼应完整，没有一个面是敷衍的。',
-            ];
-
-            function buildCellHTML(variant, rowType, viewType) {
-                const prompt = buildPrompt(variant, rowType, viewType);
-                const mockClass = getMockClass(rowType);
-                const tagClass = getTagClass(rowType);
-                const rowClass = getRowClass(rowType);
-                const rowLabel = getRowLabel(rowType);
-                const viewLabel = getViewLabel(viewType);
-                const icon = getMockIcon(rowType, viewType, variant.index);
-                const escapedPrompt = prompt.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                return `
-                <div class="cell-card ${rowClass}" title="点击提示词可复制到剪贴板">
-                    <div class="cell-labels">
-                        <span class="cell-type-tag ${tagClass}">${rowLabel}</span>
-                        <span class="tag-view">${viewLabel}</span>
+        function renderAll(config) {
+            const variants = generateVariants(config);
+            statCount.textContent = variants.length;
+            statCellCount.textContent = variants.length * 9;
+            if (emptyState) emptyState.style.display = 'none';
+            let html = '';
+            variants.forEach((v,idx) => {
+                html += `<div class="design-group" id="group-${v.index}">
+                    <div class="group-header" onclick="this.parentElement.classList.toggle('collapsed')">
+                        <span class="group-num">${v.index}</span><span class="group-title">${v.name}</span>
+                        <span class="group-meta">${v.structure}</span><span class="group-toggle">▼</span>
                     </div>
-                    <div class="mock-img ${mockClass}">${icon}</div>
-                    <div class="cell-prompt">${prompt}</div>
-                    <div class="copy-hint">点击复制提示词 →</div>
+                    <div class="master-comment">${masterComments[idx]||masterComments[0]}</div>
+                    <div class="matrix-wrap">
+                        ${['3d','flat','line'].map(r=>['front','side','angle45'].map(vt=>`<div class="cell-card ${getRowClass(r)}">
+                            <div class="cell-labels"><span class="cell-type-tag ${getTagClass(r)}">${getRowLabel(r)}</span><span class="tag-view">${getViewLabel(vt)}</span></div>
+                            <div class="mock-img ${getMockClass(r)}">${getMockIcon(r,vt,v.index)}</div>
+                            <div class="cell-prompt">${buildPrompt(v,r,vt)}</div>
+                            <div class="copy-hint">点击复制提示词 →</div>
+                        </div>`).join('')).join('')}
+                    </div>
                 </div>`;
-            }
+            });
+            resultsContainer.innerHTML = html;
 
-            function renderAll(config) {
-                const variants = generateVariants(config);
-                const totalCells = variants.length * 9;
-                statCount.textContent = variants.length;
-                statCellCount.textContent = totalCells;
-                if (emptyState) emptyState.style.display = 'none';
-                let html = '';
-                variants.forEach((variant, idx) => {
-                    const comment = masterComments[idx] || masterComments[0];
-                    html += `
-                    <div class="design-group" id="group-${variant.index}">
-                        <div class="group-header" onclick="this.parentElement.classList.toggle('collapsed')">
-                            <span class="group-num">${variant.index}</span>
-                            <span class="group-title">${variant.name}</span>
-                            <span class="group-meta">${variant.structure}</span>
-                            <span class="group-toggle">▼</span>
-                        </div>
-                        <div class="master-comment">${comment}</div>
-                        <div class="matrix-wrap">
-                            ${buildCellHTML(variant,'3d','front')} ${buildCellHTML(variant,'3d','side')} ${buildCellHTML(variant,'3d','angle45')}
-                            ${buildCellHTML(variant,'flat','front')} ${buildCellHTML(variant,'flat','side')} ${buildCellHTML(variant,'flat','angle45')}
-                            ${buildCellHTML(variant,'line','front')} ${buildCellHTML(variant,'line','side')} ${buildCellHTML(variant,'line','angle45')}
-                        </div>
-                    </div>`;
+            // 绑定点击复制事件
+            document.querySelectorAll('.cell-prompt').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const text = this.textContent.trim();
+                    copyText(text, this);
                 });
-                resultsContainer.innerHTML = html;
-                document.querySelectorAll('.cell-prompt').forEach(el => {
-                    el.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        const text = this.textContent.trim();
-                        if (text && navigator.clipboard) {
-                            navigator.clipboard.writeText(text).then(() => showToast(
-                                '✅ 提示词已复制！可直接粘贴到AI绘画工具'));
-                        } else if (text) {
-                            const range = document.createRange();
-                            range.selectNode(this);
-                            window.getSelection().removeAllRanges();
-                            window.getSelection().addRange(range);
-                            showToast('📋 已选中提示词，Ctrl+C复制');
-                        }
-                    });
-                });
-                const firstGroup = document.getElementById('group-1');
-                if (firstGroup) setTimeout(() => firstGroup.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-                    100);
-                showToast(`🎯 已生成 ${variants.length} 组完整方案 · 3×3矩阵 · 点击提示词可复制`);
-            }
-
-            function handleGenerate() {
-                const config = getAllConfig();
-                if (!config.theme || config.theme.length < 2) {
-                    showToast('⚠️ 请输入主题名称（至少2个字）');
-                    themeInput.focus();
-                    return;
-                }
-                renderAll(config);
-            }
-            btnGenerate.addEventListener('click', handleGenerate);
-            themeInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
-                    handleGenerate(); } });
-            subtitleInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault();
-                    handleGenerate(); } });
-
-            const initialConfig = getAllConfig();
-            if (initialConfig.theme && initialConfig.theme.length >= 2) renderAll(initialConfig);
-
-            document.addEventListener('keydown', function(e) {
-                if ((e.ctrlKey || e.metaKey) && e.key === 'g') { e.preventDefault();
-                    themeInput.focus();
-                    themeInput.select(); }
             });
 
-            console.log('🏗️ 彩车设计大师 V3.0 已就位');
-            console.log('   📐 左侧全系统配置 · 所有文字信息完整保留');
-            console.log('   🎯 右侧20组3×3矩阵 · 一键出图');
-            console.log('   🌈 颜色系统5大系列完整 · 不可删减');
-            console.log('   老板，20组3x3矩阵已就位，输入主题，直接出图。');
-        })();
-    </script>
+            const firstGroup = document.getElementById('group-1');
+            if (firstGroup) {
+                setTimeout(() => firstGroup.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            }
+            showToast(`🎯 已生成 ${variants.length} 组完整方案 · 点击提示词即可复制`);
+        }
+
+        function handleGenerate() {
+            const config = getAllConfig();
+            if (!config.theme || config.theme.length < 2) {
+                showToast('⚠️ 请输入主题名称（至少2个字）');
+                themeInput.focus();
+                return;
+            }
+            renderAll(config);
+        }
+
+        btnGenerate.addEventListener('click', handleGenerate);
+        themeInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleGenerate(); } });
+        subtitleInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleGenerate(); } });
+
+        const initConfig = getAllConfig();
+        if (initConfig.theme && initConfig.theme.length >= 2) renderAll(initConfig);
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'g') {
+                e.preventDefault();
+                themeInput.focus();
+                themeInput.select();
+            }
+        });
+
+        console.log('✅ 复制功能已优化：点击提示词即可复制，兼容所有环境');
+    })();
+</script>
 </body>
 </html>
